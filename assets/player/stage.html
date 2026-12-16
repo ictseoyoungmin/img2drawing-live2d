@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@@NAME@@ · img2drawing</title>
+<style>
+:root{--ink:#413541;--sub:#7b6c75;--brand:#9b5267;--line:#48334120;--pale:#fbf7f6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--pale);-webkit-font-smoothing:antialiased}
+button,select{color:inherit;background:none;font:inherit;cursor:pointer;border:none;padding:0;transition:background .16s,box-shadow .16s,color .16s}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+button:active{transform:scale(.97)}
+button svg, .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(337px,27vw,438px);height:100dvh;min-height:600px}
+#view{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:end;touch-action:none;background:radial-gradient(ellipse at 34% 27%,#fffdf8,transparent 60%),linear-gradient(145deg,#ebdbe5,#f8e4e4 58%,#d7cedd)}
+#view[data-bg="night"]{background:radial-gradient(ellipse at 45% 35%,#846f85,#4e4056 70%,#302a3d);color:#fff}
+#view[data-bg="green"]{background:#00ff00}
+#view[data-bg="glass"]{background:conic-gradient(from 90deg,#dcd9df 25%,#f3f1f2 0 50%,#dcd9df 0 75%,#f3f1f2 0);background-size:22px 22px}
+#stage{display:block;height:100%;width:auto;pointer-events:none;position:relative;z-index:1}
+#dust{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#view[data-bg="green"] #dust,#view[data-bg="glass"] #dust{display:none}
+#mark,#tools,#bar{z-index:2;position:absolute}
+#mark{top:27px;left:30px;display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;letter-spacing:-1.05px}
+#mark svg{width:30px;height:30px}
+#tools{top:23px;right:24px;display:flex;gap:8px;color:var(--ink)}
+.glass{background:#fffdfaaf;border:1px solid #ffffff9c;backdrop-filter:blur(16px);box-shadow:0 3px 18px #65495309}
+.disc{width:41px;height:41px;border-radius:50%}
+.disc:hover{background:#fffaf9}.disc[aria-pressed=true]{color:var(--brand);background:#fff}
+#bar{bottom:25px;color:var(--ink);margin:auto;width:min(76%,508px);height:56px;border-radius:36px;display:flex;gap:16px;align-items:center;padding:8px 17px 8px 9px}
+#play{width:38px;height:38px;flex-shrink:0;background:var(--ink);border-radius:50%;color:white}
+#play svg{width:16px;height:16px;fill:currentColor;stroke-width:1}
+#counter{font:12px/1.2 ui-monospace,Consolas,monospace;letter-spacing:-.04em;white-space:nowrap}
+#seek{appearance:none;cursor:pointer;background:linear-gradient(to right,var(--brand) var(--t,0%),#6350602b var(--t,0%));border-radius:3px;height:4px;flex:1;min-width:30px;margin:0}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--brand);width:11px;height:11px;border-radius:50%}
+#seek:disabled{opacity:.4;cursor:default}
+#reset{width:20px;height:32px}
+aside{display:flex;flex-direction:column;padding:30px clamp(25px,2.45vw,45px) 23px;overflow:auto;background:#fffbf9;border-left:1px solid #5234410a}
+#panel{width:100%;max-width:380px;margin:auto;display:flex;flex-direction:column;gap:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:10px;font-weight:650;color:var(--brand);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:21px;height:1px;background:currentColor}
+h1{font:italic 68px/.95 Georgia,"Times New Roman",serif;margin:12px 0 10px;letter-spacing:-.065em;display:flex;align-items:start}
+h1 svg{width:27px;height:34px;color:#b87286;margin:2px 0 0 12px}
+p{font-size:13px;margin:0;color:var(--sub);word-break:keep-all;line-height:1.7}
+.modes{display:flex;border-radius:12px;padding:4px;background:#f1e9e9;gap:4px}
+.modes button{white-space:nowrap;padding-inline:1px;height:37px;flex:1;font-weight:600;font-size:13px;border-radius:9px;color:#887580}
+.modes button[aria-pressed=true]{background:#fffdfb;box-shadow:0 1px 4px #49323c22;color:var(--ink)}
+h2{font-size:14px;font-weight:650;letter-spacing:-.3px;margin:0 0 13px;display:flex;gap:8px;align-items:center}
+#faces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#faces button{height:59px;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:500}
+#faces svg{width:39px;height:25px}
+#faces button:hover,.action:hover{background:#faf1f1}
+#faces button[aria-pressed=true],button.action[aria-pressed=true]{background:#fae8e9;border-color:#c88596;color:#94475e}
+.rule{padding-top:20px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.action{height:42px;border-radius:10px;border:1px solid var(--line);font-size:13px;flex:1;white-space:nowrap}
+#live{height:4px;border-radius:4px;background:#efe5e6;overflow:hidden;margin:14px 0 7px}
+#level{height:100%;width:100%;background:#ad6078;transform-origin:left;transform:scaleX(0)}
+#status{font-size:12px;min-height:20px}
+#colors{display:flex;align-items:center;gap:12px}
+#colors button{width:23px;height:23px;border:1px solid var(--line);border-radius:50%}
+#colors button[aria-pressed=true]{box-shadow:0 0 0 3px #fffbf9,0 0 0 4px var(--ink)}
+#colors button:nth-child(1){background:linear-gradient(145deg,#fff6e7,#deb8c8)}
+#colors button:nth-child(2){background:#4f4259}
+#colors button:nth-child(3){background:#00e955}
+#colors button:nth-child(4){background:conic-gradient(from 90deg,#dcd9df 25%,#fff 0 50%,#dcd9df 0 75%,#fff 0);background-size:10px 10px}
+#foot{font-size:10px;color:#947f88;letter-spacing:.12em;margin-top:26px;text-transform:uppercase;display:flex;justify-content:space-between}
+#foot span{display:flex;align-items:center;gap:7px}#foot span:before{content:"";width:6px;height:6px;border-radius:100%;background:#8b9f93}
+#toast{position:absolute;top:80px;left:50%;transform:translateX(-50%);color:var(--ink);background:#fffaf9f0;padding:8px 17px;border-radius:40px;z-index:3;font-size:13px;max-width:85%}
+#view:fullscreen{width:100vw;height:100vh}#view:fullscreen:not(:hover) #tools,#view:fullscreen:not(:hover) #bar,#view:fullscreen #mark{display:none}
+body.clean main{display:block;min-height:0}body.clean #view{width:100%;height:100%}body.clean aside,body.clean #mark,body.clean #bar,body.clean #tools{display:none}
+@media(max-height:780px) and (min-width:761px){aside{padding-block:20px}#panel{gap:16px}#faces button{height:51px}h1{font-size:52px;margin:7px 0}#foot{margin-top:17px}.rule{padding-top:15px}}
+@media(max-width:760px){main{display:block;height:auto;min-height:0}#view{position:sticky;top:0;z-index:2;height:min(64dvh,125vw);min-height:300px}aside{padding:22px 21px}#panel{max-width:550px;gap:18px}#panel header{display:none}#faces{grid-template-columns:repeat(6,1fr);gap:5px}#faces button{height:58px;font-size:11px;border-radius:9px}#faces svg{width:32px;height:20px}#mark{left:15px;top:16px;font-size:17px;gap:5px}#mark svg{width:23px;height:23px}#bar{bottom:12px;width:88%;height:46px;gap:11px;padding-left:6px}#tools{top:13px;right:13px;gap:5px}.disc{width:32px;height:32px}.disc svg{width:16px;height:16px}#play{width:33px;height:33px}#foot{max-width:550px;margin:22px auto 0}body.clean #view{height:100dvh}}
+body.alpha.clean,body.alpha.clean #view{background:transparent}body.alpha.clean #dust{display:none}/*EDIT*/</style></head>
+<body><main>
+<section id="drawer" aria-label="레이어 서랍" hidden>
+ <div class="drawerHead"><h3>레이어 <small id="total"></small></h3><button id="fold" aria-label="레이어 서랍 닫기" title="서랍 닫기">×</button></div>
+ <label class="lookup"><svg viewBox="0 0 24 24" class="icon"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="filter" type="search" aria-label="레이어 검색" placeholder="이름, 번호, 그룹 검색" autocomplete="off"></label>
+ <div id="piles" aria-label="그룹 카드"></div>
+ <section id="shelf"><div id="shelfTitle"></div><div id="sections"></div><div id="leaves"></div></section>
+ <div id="moveBox" hidden><strong id="movingName"></strong><label>상위 그룹<input id="moveTop" list="topChoices" maxlength="40"></label><datalist id="topChoices"></datalist><label>하위 그룹<input id="moveChild" list="subChoices" maxlength="40"></label><datalist id="subChoices"></datalist><div class="row"><button id="cancelMove">취소</button><button id="moveNow">이동</button></div></div>
+</section>
+<section id="view" data-bg="bloom" aria-label="캐릭터 무대">
+<canvas id="dust" width="800" height="800"></canvas>
+<canvas id="stage" width="1080" height="1200" aria-label="표정과 시선을 움직이는 캐릭터"></canvas>
+<canvas id="focusInk" aria-hidden="true"></canvas>
+<div id="pickBar"><button id="showTree" title="레이어 서랍" aria-label="레이어 서랍" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>레이어</span></button><button id="targetPart" title="선택 파츠 확대·복귀"><span id="pickName"></span><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/><circle cx="12" cy="12" r="2"/></svg></button></div>
+<div id="mark"><svg viewBox="0 0 40 40" fill="none"><path d="M6 26Q17 17 32 7Q37 6 34 10Q14 25 8 29L5 30ZM11 9Q23 15 34 26L33 30Q13 14 8 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 25Q18 33 11 33Q18 33 18 40Q18 33 25 33Q18 33 18 25" fill="currentColor"/></svg>img2drawing</div>
+<div id="tools">
+<button class="disc glass" id="zoom" aria-pressed="false" title="얼굴 확대" aria-label="얼굴 확대"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
+<button class="disc glass" id="photo" title="투명 PNG 저장" aria-label="투명 PNG 저장"><svg viewBox="0 0 24 24"><path d="M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button class="disc glass" id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button></div>
+<div id="bar" class="glass">
+<button id="play" title="재생 또는 정지" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<input id="seek" type="range" min="0" max="16" step=".01" value="0" aria-label="시연 위치">
+<span id="counter">0:00 / 0:16</span>
+<button id="reset" title="처음부터 재생" aria-label="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.8 7M4 5v6h6"/></svg></button></div>
+<div id="toast" role="status">무대 준비 중…</div></section>
+<aside><div id="panel">
+<header><button id="language" aria-label="English">EN</button><button id="edit">파츠 편집</button><div class="eyebrow">Live portrait</div>
+<h1>@@NAME@@<svg viewBox="0 0 26 34" fill="currentColor"><path d="M12 0Q12 17 23 17Q12 17 12 34Q12 17 1 17Q12 17 12 0M22 1Q22 7 26 7Q22 7 22 13Q22 7 18 7Q22 7 22 1"/></svg></h1>
+<p>포인터를 움직이면 캐릭터가 시선을 따라옵니다.<br>캐릭터를 톡 누르면 윙크해요.</p></header><!--EDIT-->
+<div class="modes"><button id="orbit" aria-pressed="false">회전 검사</button><button id="auto" aria-pressed="true">자동 연기</button><button id="showcase" aria-pressed="false">표정 순회</button><button id="manual" aria-pressed="false">직접 조작</button></div>
+<section><h2>표정</h2><div id="faces"></div></section>
+<section class="rule"><h2>음성에 맞춰 말하기</h2>
+<div class="row"><button class="action" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 5v14M12 2v20M16 6v12M20 9v6"/></svg><span>음성 파일</span></button></div>
+<input type="file" accept="audio/*" id="file" hidden><div id="live"><div id="level"></div></div><p id="status" role="status">음성은 이 기기에서만 처리됩니다.</p></section>
+<div class="rule row"><h2 style="margin:0">배경</h2><div id="colors"><button data-scene="bloom" title="봄빛" aria-label="봄빛" aria-pressed="true"></button><button data-scene="night" title="저녁" aria-label="저녁"></button><button data-scene="green" title="크로마키" aria-label="크로마키"></button><button data-scene="glass" title="투명 격자" aria-label="투명 격자"></button></div></div>
+<label id="qualityWrap" hidden>재생 해상도 <select id="quality"><option value="auto">자동</option><option value="2">원본</option><option value="1">75%</option><option value="0">50%</option></select></label></div><div id="foot"><span id="renderer">LIVE</span><span>LOCAL ONLY</span></div></aside>
+</main><script>/*BUNDLE*/</script></body></html>

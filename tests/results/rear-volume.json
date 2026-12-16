@@ -1,0 +1,222 @@
+{
+  "method": {
+    "camera": "820 x 830 transparent stage. X centered on head, camera top 545 normalized units above eye line, width 1000, height 1012.2, unit = eyeSpan/116.",
+    "pose": "Yaw and pitch in degrees. Neutral expression. Each sample starts with a fresh solver and 19 updates at 30 Hz. No timeline input.",
+    "area": "Opaque pixels with alpha > 216/255 in top 697 rows of stage, including face and overlapping visible layers. Changes in occupied projected area, not mesh volume.",
+    "silhouette_iou": "Intersection over union of the two area masks.",
+    "detached": "8-connected components in full stage, alpha > 8/255, largest excluded. Store bounding boxes [x0, y0, x1, y1) where width + height > 24 px. Finer lines may split at the threshold.",
+    "scope": "9 static orientations per subject. Separate from the video and its acting controls."
+  },
+  "Yura": [
+    {
+      "yaw": -34,
+      "pitch": 0,
+      "area_rc4": 340391,
+      "area_v1": 363762,
+      "visible_coverage_pct_change": 6.87,
+      "silhouette_iou": 0.89958,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": -17,
+      "pitch": 0,
+      "area_rc4": 354302,
+      "area_v1": 357556,
+      "visible_coverage_pct_change": 0.92,
+      "silhouette_iou": 0.95617,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "area_rc4": 360830,
+      "area_v1": 361269,
+      "visible_coverage_pct_change": 0.12,
+      "silhouette_iou": 0.99796,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 17,
+      "pitch": 0,
+      "area_rc4": 359065,
+      "area_v1": 363521,
+      "visible_coverage_pct_change": 1.24,
+      "silhouette_iou": 0.97051,
+      "detached_rc4": [
+        [
+          606,
+          42,
+          619,
+          55
+        ]
+      ],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": 0,
+      "area_rc4": 346007,
+      "area_v1": 369474,
+      "visible_coverage_pct_change": 6.78,
+      "silhouette_iou": 0.92012,
+      "detached_rc4": [
+        [
+          657,
+          107,
+          673,
+          180
+        ]
+      ],
+      "detached_v1": []
+    },
+    {
+      "yaw": -34,
+      "pitch": 14,
+      "area_rc4": 324454,
+      "area_v1": 353921,
+      "visible_coverage_pct_change": 9.08,
+      "silhouette_iou": 0.88458,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": 14,
+      "area_rc4": 328916,
+      "area_v1": 357951,
+      "visible_coverage_pct_change": 8.83,
+      "silhouette_iou": 0.90751,
+      "detached_rc4": [
+        [
+          605,
+          43,
+          649,
+          94
+        ]
+      ],
+      "detached_v1": []
+    },
+    {
+      "yaw": -34,
+      "pitch": -14,
+      "area_rc4": 347074,
+      "area_v1": 366397,
+      "visible_coverage_pct_change": 5.57,
+      "silhouette_iou": 0.90663,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": -14,
+      "area_rc4": 351908,
+      "area_v1": 372340,
+      "visible_coverage_pct_change": 5.81,
+      "silhouette_iou": 0.92252,
+      "detached_rc4": [
+        [
+          664,
+          139,
+          674,
+          189
+        ]
+      ],
+      "detached_v1": []
+    }
+  ],
+  "Rin": [
+    {
+      "yaw": -34,
+      "pitch": 0,
+      "area_rc4": 298978,
+      "area_v1": 326196,
+      "visible_coverage_pct_change": 9.1,
+      "silhouette_iou": 0.90266,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": -17,
+      "pitch": 0,
+      "area_rc4": 306165,
+      "area_v1": 314134,
+      "visible_coverage_pct_change": 2.6,
+      "silhouette_iou": 0.96467,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "area_rc4": 307412,
+      "area_v1": 307573,
+      "visible_coverage_pct_change": 0.05,
+      "silhouette_iou": 0.99948,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 17,
+      "pitch": 0,
+      "area_rc4": 301648,
+      "area_v1": 309810,
+      "visible_coverage_pct_change": 2.71,
+      "silhouette_iou": 0.96483,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": 0,
+      "area_rc4": 288572,
+      "area_v1": 317223,
+      "visible_coverage_pct_change": 9.93,
+      "silhouette_iou": 0.89382,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": -34,
+      "pitch": 15,
+      "area_rc4": 281510,
+      "area_v1": 315803,
+      "visible_coverage_pct_change": 12.18,
+      "silhouette_iou": 0.88212,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": 15,
+      "area_rc4": 276716,
+      "area_v1": 308525,
+      "visible_coverage_pct_change": 11.5,
+      "silhouette_iou": 0.88476,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": -34,
+      "pitch": -15,
+      "area_rc4": 307574,
+      "area_v1": 328883,
+      "visible_coverage_pct_change": 6.93,
+      "silhouette_iou": 0.91598,
+      "detached_rc4": [],
+      "detached_v1": []
+    },
+    {
+      "yaw": 34,
+      "pitch": -15,
+      "area_rc4": 295109,
+      "area_v1": 318605,
+      "visible_coverage_pct_change": 7.96,
+      "silhouette_iou": 0.90506,
+      "detached_rc4": [],
+      "detached_v1": []
+    }
+  ]
+}

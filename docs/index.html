@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-portrait="Yura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7f2">
+<title>Spatial Ink · Live portraits by img2drawing</title>
+<meta name="description" content="Explore three live 2.5D portraits. Open the editable models, follow the drawn curves and watch a two-action timelapse for each character.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gallery.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true"><defs>
+<symbol id="spark" viewBox="0 0 30 30"><path d="M15 0Q16 14 30 15Q16 16 15 30Q14 16 0 15Q14 14 15 0" fill="currentColor" stroke="none"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor" stroke-width="2"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9v-6h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+</defs></svg>
+<header class="page-head">
+ <div class="wrap">
+  <a class="brand" href="./"><img src="./mark.svg" width="38" height="38" alt=""><span>Spatial Ink</span></a>
+  <span class="by">img2drawing<span> / </span>Live2D</span>
+  <nav>
+   <a href="#films" data-text="films">Films</a>
+   <a class="repo" href="https://github.com/ictseoyoungmin/img2drawing-live2d" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+   <button id="lang" lang="ko">한국어</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="portrait" aria-labelledby="person">
+ <div class="wrap grid">
+  <div class="intro">
+   <div class="index"><span class="serial" id="serial">01&nbsp;/&nbsp;03</span><i></i><span data-text="label">Live portrait</span></div>
+   <h1><span id="person" aria-live="polite">Yura</span><svg aria-hidden="true"><use href="#spark"/></svg></h1>
+   <p id="caption"></p>
+  </div>
+  <div class="select">
+   <div id="switcher" role="group" aria-label="Portraits">
+    <button data-name="Yura" aria-pressed="true"><img src="media/Yura-face.png" alt="">Yura</button>
+    <button data-name="Rin" aria-pressed="false"><img src="media/Rin-face.png" alt="">Rin</button>
+    <button data-name="Solene" aria-pressed="false"><img src="media/Solene-face.png" alt="">Solene</button>
+   </div>
+   <div class="open">
+    <a id="studio" href="players/Yura.html?lang=en"><span data-text="studio">Open studio</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+    <a id="save" href="players/Yura.html" download><svg aria-hidden="true"><use href="#download"/></svg><span data-text="save">Save HTML</span></a>
+   </div>
+  </div>
+  <div class="art">
+   <div class="orbits" aria-hidden="true">
+    <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+    <svg class="glint a"><use href="#spark"/></svg><svg class="glint b"><use href="#spark"/></svg><svg class="glint c"><use href="#spark"/></svg><svg class="glint d"><use href="#spark"/></svg>
+   </div>
+   <div id="stage">
+    <img id="poster" alt="Yura" src="media/Yura.png" fetchpriority="high">
+    <div id="live"></div>
+   </div>
+   <div id="controls" hidden>
+    <button id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    <div class="modes">
+     <button aria-pressed="true" data-mode="auto" data-text="auto">Acting</button>
+     <button aria-pressed="false" data-mode="orbit" data-text="orbit">Turn</button>
+     <button aria-pressed="false" data-mode="showcase" data-text="faces">Expressions</button>
+    </div>
+    <a id="enlarge" href="players/Yura.html?lang=en#clean" aria-label="Open full view"><svg aria-hidden="true"><use href="#screen"/></svg></a>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="films" class="wrap" aria-labelledby="reels">
+ <div class="section-head"><h2 id="reels" data-text="reels">Motion studies</h2><span class="ornament" aria-hidden="true"><svg><use href="#spark"/></svg></span><span id="selection">Yura</span></div>
+ <div class="films"></div>
+ <template id="film">
+  <article>
+   <a href="#" class="movie">
+    <div class="still"><img alt="" loading="lazy"><i><svg aria-hidden="true"><use href="#play"/></svg></i></div>
+    <h3></h3>
+   </a>
+   <p></p>
+   <a class="mp4" href="#" download><svg aria-hidden="true"><use href="#download"/></svg>MP4</a>
+  </article>
+ </template>
+</section>
+</main>
+<footer><div class="wrap"><span>Spatial Ink <span>v1.0</span></span><a href="https://github.com/ictseoyoungmin/img2drawing-live2d" data-text="source">Source and setup guide</a></div></footer>
+<dialog aria-labelledby="movie-title">
+ <div class="headline"><h3 id="movie-title"></h3><button id="close" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+ <video controls muted loop playsinline preload="none"></video>
+</dialog>
+</body>
+</html>

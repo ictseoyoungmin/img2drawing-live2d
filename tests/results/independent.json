@@ -1,0 +1,294 @@
+{
+  "Rin": {
+    "sha256": "9268561be37b7ad69f5a8ba6bb8d942d6c64fd78bb2dc13d7abf5e9ab7349fc5",
+    "gaze": {
+      "poses": 135,
+      "apertureMin": 0.7229,
+      "pupilMin": 0.6935,
+      "pupilBelow65": 0,
+      "pupilBelow80": 10,
+      "worst": {
+        "L": {
+          "minimum": 0.6935,
+          "at": {
+            "yaw": 1,
+            "pitch": 1,
+            "gazeX": 0,
+            "gazeY": -1
+          }
+        },
+        "R": {
+          "minimum": 0.7138,
+          "at": {
+            "yaw": 1,
+            "pitch": 1,
+            "gazeX": -1,
+            "gazeY": 0
+          }
+        }
+      },
+      "travelPx": [
+        {
+          "x": 44.25,
+          "y": 24.387
+        },
+        {
+          "x": 44.25,
+          "y": 24.387
+        }
+      ],
+      "closedHigh": 0
+    },
+    "motion": {
+      "endpointCount": 1555,
+      "layerCount": 52,
+      "samples": 1683,
+      "nonfinite": 0,
+      "surfaceMaxPx": 0,
+      "guideMaxPx": 0.00058,
+      "stepAt6Px": {
+        "orbit": 0.94262,
+        "acting": 2.41722
+      },
+      "secondDiffMaxPx": {
+        "orbit": 0.86326,
+        "acting": 1.05738,
+        "reversal": 4.44021
+      },
+      "loopMaxPx": 0.03188,
+      "comparedTimes": 121,
+      "deltaTo60Px": {
+        "30": 0.06052,
+        "120": 0.32565
+      }
+    },
+    "editor": {
+      "lock": true,
+      "lockedFields": [
+        "fade",
+        "movePart",
+        "relief",
+        "handles",
+        "root0",
+        "frequency",
+        "damping",
+        "massClass",
+        "inertia",
+        "undoPart"
+      ],
+      "edited": "Temple veil L",
+      "undoRedoCrossLayer": true,
+      "selectedAfterRedo": 68,
+      "savedHTMLReopened": true,
+      "localization": "en→ko",
+      "keyAlphaSums": [
+        7288049,
+        7014565,
+        7011543
+      ],
+      "width": 390
+    },
+    "pageErrors": []
+  },
+  "Solene": {
+    "sha256": "9ef14e5dbf767723e1e36c81ca369d08f8abdb7b3e7571e5d425b0ea47d4bf99",
+    "gaze": {
+      "poses": 135,
+      "apertureMin": 1,
+      "pupilMin": 0.8705,
+      "pupilBelow65": 0,
+      "pupilBelow80": 0,
+      "worst": {
+        "L": {
+          "minimum": 0.8705,
+          "at": {
+            "yaw": -1,
+            "pitch": -1,
+            "gazeX": 1,
+            "gazeY": 1
+          }
+        },
+        "R": {
+          "minimum": 1,
+          "at": {
+            "yaw": -1,
+            "pitch": -1,
+            "gazeX": -1,
+            "gazeY": -1
+          }
+        }
+      },
+      "travelPx": [
+        {
+          "x": 18.75,
+          "y": 10.205
+        },
+        {
+          "x": 18.748,
+          "y": 10.205
+        }
+      ],
+      "closedHigh": 0
+    },
+    "motion": {
+      "endpointCount": 2129,
+      "layerCount": 56,
+      "samples": 1683,
+      "nonfinite": 0,
+      "surfaceMaxPx": 0,
+      "guideMaxPx": 0,
+      "stepAt6Px": {
+        "orbit": 0.51637,
+        "acting": 1.129
+      },
+      "secondDiffMaxPx": {
+        "orbit": 0.09917,
+        "acting": 0.40301,
+        "reversal": 1.94672
+      },
+      "loopMaxPx": 0.50176,
+      "comparedTimes": 121,
+      "deltaTo60Px": {
+        "30": 0.17687,
+        "120": 0.06301
+      }
+    },
+    "editor": {
+      "lock": true,
+      "lockedFields": [
+        "fade",
+        "movePart",
+        "relief",
+        "handles",
+        "root0",
+        "frequency",
+        "damping",
+        "massClass",
+        "inertia",
+        "undoPart"
+      ],
+      "edited": "Left undercurrent",
+      "undoRedoCrossLayer": true,
+      "selectedAfterRedo": 7,
+      "savedHTMLReopened": true,
+      "localization": "en→ko",
+      "keyAlphaSums": [
+        14038706,
+        14253347,
+        14010200
+      ],
+      "width": 390
+    },
+    "pageErrors": [],
+    "brimContact": {
+      "poses": 225,
+      "maxDriftPx": 0,
+      "outsideEither": 0,
+      "overlapPx2": [
+        689,
+        714
+      ],
+      "segmentScale": [
+        [
+          0.92836,
+          1.06705
+        ],
+        [
+          0.91453,
+          1.08544
+        ]
+      ]
+    }
+  },
+  "Yura": {
+    "sha256": "41296c60380eaa51bb5be0569975697a8319eb0880f993f5871cdbcf262e47da",
+    "gaze": {
+      "poses": 135,
+      "apertureMin": 0.8192,
+      "pupilMin": 0.8164,
+      "pupilBelow65": 0,
+      "pupilBelow80": 0,
+      "worst": {
+        "L": {
+          "minimum": 0.8164,
+          "at": {
+            "yaw": -1,
+            "pitch": 1,
+            "gazeX": 1,
+            "gazeY": 0
+          }
+        },
+        "R": {
+          "minimum": 0.8315,
+          "at": {
+            "yaw": 1,
+            "pitch": 1,
+            "gazeX": -1,
+            "gazeY": 0
+          }
+        }
+      },
+      "travelPx": [
+        {
+          "x": 21.737,
+          "y": 12.39
+        },
+        {
+          "x": 21.737,
+          "y": 12.39
+        }
+      ],
+      "closedHigh": 0
+    },
+    "motion": {
+      "endpointCount": 780,
+      "layerCount": 42,
+      "samples": 1683,
+      "nonfinite": 0,
+      "surfaceMaxPx": 0,
+      "guideMaxPx": 0,
+      "stepAt6Px": {
+        "orbit": 0.3824,
+        "acting": 1.2267
+      },
+      "secondDiffMaxPx": {
+        "orbit": 0.19228,
+        "acting": 0.26471,
+        "reversal": 0.70716
+      },
+      "loopMaxPx": 0.00979,
+      "comparedTimes": 121,
+      "deltaTo60Px": {
+        "30": 0.02973,
+        "120": 0.00741
+      }
+    },
+    "editor": {
+      "lock": true,
+      "lockedFields": [
+        "fade",
+        "movePart",
+        "relief",
+        "handles",
+        "root0",
+        "frequency",
+        "damping",
+        "massClass",
+        "inertia",
+        "undoPart"
+      ],
+      "edited": "L Bob return",
+      "undoRedoCrossLayer": true,
+      "selectedAfterRedo": 63,
+      "savedHTMLReopened": true,
+      "localization": "en→ko",
+      "keyAlphaSums": [
+        7642978,
+        7620690,
+        7595432
+      ],
+      "width": 390
+    },
+    "pageErrors": []
+  }
+}

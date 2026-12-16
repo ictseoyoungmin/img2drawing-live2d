@@ -1,0 +1,14 @@
+interface:
+  display_name: img2drawing Live2D
+  short_description: 원화부터 직접 그리는 2.5D 캐릭터 파츠와 표정·물리 리깅
+  default_prompt: $img2drawing-live2d 로 첨부한 캐릭터의 가려진 면까지 직접 그리고, 자연스러운 고개 회전과 표정,
+    머리카락 물리를 구현해 편집 가능한 모델과 영상을 만들어줘.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
