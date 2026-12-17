@@ -35,4 +35,11 @@ for nm in ('Rin','Yura','Solene'):
         assert result['nonfinite']==result['badPaths']==0
         assert max(result[k] for k in ['mountError','seam','clear','rod','stress'])<.1
     assert (root/'docs/media'/(nm+'-acting.gif')).read_bytes()[:3]==b'GIF'
+    replay=root/'docs/media'/f'{nm}-replay.gif'
+    count=subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','csv=p=0',str(replay)],text=True)
+    assert int(count)==len(steps),(nm,'timelapse frame mismatch')
+    for readme in ('README.md','README.ko.md'):
+        text=(root/readme).read_text('utf8')
+        assert text.index('Studio.gif') < text.index('@img2drawing-live2d') < text.index(replay.name)
+        assert f'(docs/media/{replay.name})' in text
     print(nm,parts,strokes,len(steps),'frames in replay, all checks passed')

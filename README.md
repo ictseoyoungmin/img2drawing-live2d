@@ -19,6 +19,14 @@ Click a portrait to play with gaze and expressions. **Acting** opens the full 16
 
 Spatial Ink stores each eyelid, curl and hidden shape as editable curves. The same paths drive the standalone HTML editor, 12 expression presets and layered exports. The examples use GPT-generated references supplied by the maintainer. **[Commercial use of these characters is prohibited.](ASSET-LICENSE.md)**
 
+## Open the studio
+
+Pick a character in the [gallery](https://ictseoyoungmin.github.io/img2drawing-live2d/?lang=en) and choose **Open studio**. Choose **Save HTML** to work offline. Toggle English or Korean, try the twelve expression presets, move the pointer, or play a local audio file. Choose **Edit parts** and click the artwork to find a layer. Repeat the click to cycle through overlapping ink. Changes live in the tab until you save a new HTML or JSON.
+
+[![Selecting a lash, comparing head angles and adjusting a strand](docs/media/Studio.gif)](docs/media/Studio.mp4)
+
+Try Yura’s **L Pendant lock**. Inspect its three key views, move an anchor, compare the strand types and run the swing test. Undo and redo work across layer changes. Groups organize the drawer without reordering mask dependencies or the paint stack.
+
 <a id="prompts"></a>
 
 ## Try it with an agent
@@ -42,6 +50,15 @@ Give wisps and heavy locks different inertia. Check the collar during reversals.
 Save a new HTML and render an acting MP4.
 ~~~
 
+## Drawing timelapses
+
+Watch the final layer stack take shape, two actions per frame from setup to the last stroke. Click a GIF for the full-size MP4. Replays show the finished drawing sequence and omit discarded drafts.
+
+| Solene | Yura | Rin |
+|:---:|:---:|:---:|
+| [![Solene · Drawing timelapses](docs/media/Solene-replay.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Solene-replay.mp4) | [![Yura · Drawing timelapses](docs/media/Yura-replay.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Yura-replay.mp4) | [![Rin · Drawing timelapses](docs/media/Rin-replay.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Rin-replay.mp4) |
+| 1,048 actions | 606 actions | 717 actions |
+
 ## Redraw Solene from an empty canvas
 
 Run `python tools/draw_solene.py out/solene --full --replay` in the Cairo environment. The [authored commands](examples/solene/) generate the complete witch portrait and compare every layer, key and binding to the release JSON. This example needs no input photograph. It writes a white registration sheet, then builds an editable player, layered PSD, OpenRaster document and two-action film. A new design still needs its own drawing.
@@ -51,16 +68,6 @@ Run `python tools/draw_solene.py out/solene --full --replay` in the Cairo enviro
 | Solene | 134 | 914 | 38 | 525 |
 | Yura | 118 | 488 | 31 | 304 |
 | Rin | 92 | 625 | 35 | 360 |
-
-Drawing replays follow the finished layer stack, including layer creation. They omit abandoned sketches and do not represent elapsed drawing time.
-
-## Open the studio
-
-Download a [standalone player](docs/players/) and open it in a modern browser. Toggle English or Korean, try the twelve expression presets, move the pointer, or play a local audio file. Choose **Edit parts** and click the artwork to find a layer. Repeat the click to cycle through overlapping ink. Changes live in the tab until you save a new HTML or JSON.
-
-[![Selecting a lash, comparing head angles and adjusting a strand](docs/media/Studio.gif)](docs/media/Studio.mp4)
-
-Try Yura’s **L Pendant lock**. Inspect its three key views, move an anchor, compare the strand types and run the swing test. Undo and redo work across layer changes. Groups organize the drawer without reordering mask dependencies or the paint stack.
 
 ## The back of the head
 

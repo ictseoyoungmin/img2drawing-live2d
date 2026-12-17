@@ -40,6 +40,19 @@ def render_films(name, media, gif):
                '-filter_threads',2,'-vf','scale=720:-2:flags=lanczos','-frames:v',1,'-q:v',2,src.with_suffix('.jpg'))
     if not gif:return
     render_acting(name,media)
+    render_replay(name,media)
+
+def render_replay(name,media):
+    """Keep every action sample, including layer setup. Hold the completed pose."""
+    src=media/(name+'-replay.mp4')
+    dest=media/(name+'-replay.gif')
+    filters=('settb=1/25,setpts=N,scale=360:360:flags=lanczos,split[a][b];'
+             '[a]palettegen=max_colors=256:stats_mode=full[p];'
+             '[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle')
+    output('ffmpeg','-hide_banner','-loglevel','error','-y','-threads',2,'-i',src,
+           '-filter_complex_threads',2,'-filter_complex',filters,'-r',25,
+           '-fps_mode','cfr','-loop',0,'-final_delay',180,dest)
+    print(name,'replay',dest.stat().st_size,flush=True)
 
 def render_acting(name,media):
     # The close shot covers a blink, speech, a wink and the smile.
