@@ -1,6 +1,6 @@
 <div align="center">
 
-# img2drawing-live2d
+# <img src="assets/icon.svg" width="40" height="40" align="center" alt=""> img2drawing-live2d
 
 **Draw editable 2.5D characters with an agent. Direct their performance in the browser.**
 

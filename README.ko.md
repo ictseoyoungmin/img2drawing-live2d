@@ -1,6 +1,6 @@
 <div align="center">
 
-# img2drawing-live2d
+# <img src="assets/icon.svg" width="40" height="40" align="center" alt=""> img2drawing-live2d
 
 **에이전트와 함께 2.5D 캐릭터를 그리고 브라우저에서 표정과 동작을 연출하세요.**
 
