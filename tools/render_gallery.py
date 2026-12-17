@@ -39,14 +39,19 @@ def render_films(name, media, gif):
         output('ffmpeg','-hide_banner','-loglevel','error','-y','-threads',2,'-ss',secs*pos,'-i',src,
                '-filter_threads',2,'-vf','scale=720:-2:flags=lanczos','-frames:v',1,'-q:v',2,src.with_suffix('.jpg'))
     if not gif:return
-    dest=media/(name+'.gif')
-    for w,fps,colors in [(270,9,160),(252,9,144),(224,8,128),(196,8,96)]:
-        filters=(f'fps={fps},scale={w}:-2:flags=lanczos,split[a][b];'
+    render_acting(name,media)
+
+def render_acting(name,media):
+    # The close shot covers a blink, speech, a wink and the smile.
+    side,left,top={'Solene':(800,140,16),'Rin':(940,70,0),'Yura':(710,185,4)}[name]
+    dest=media/(name+'-acting.gif')
+    for w,fps,colors in [(288,14,224),(272,13,208),(256,12,192),(240,11,176)]:
+        filters=(f'fps={fps},crop={side}:{side}:{left}:{top},scale={w}:-2:flags=lanczos,split[a][b];'
                  f'[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle')
-        output('ffmpeg','-hide_banner','-loglevel','error','-y','-threads',2,'-i',media/(name+'-turn.mp4'),
+        output('ffmpeg','-hide_banner','-loglevel','error','-y','-threads',2,'-ss','9.15','-t','5.5','-i',media/(name+'-acting.mp4'),
                '-filter_complex_threads',2,'-filter_complex',filters,'-loop',0,dest)
         size=dest.stat().st_size
-        if size<=3_000_000:break
+        if size<=4_500_000:break
     print(name,w,fps,colors,size,flush=True)
 
 if __name__=='__main__':

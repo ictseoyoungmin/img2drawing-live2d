@@ -14,7 +14,7 @@ assert all((root/'docs/players'/(n+'.html')).is_file() for n in ('Solene','Rin',
 assert (root/'SKILL.md').read_text('utf8').startswith('---\nname: img2drawing-live2d')
 with tempfile.TemporaryDirectory() as td:
     stage=Path(td)
-    for fn in ['README.md','README.ko.md','SKILL.md','.gitattributes','.gitignore','NOTICE.md','requirements.txt','CHANGELOG.md','agents','assets','docs','examples','scripts','sdk','references','tools','tests']:
+    for fn in ['README.md','README.ko.md','SKILL.md','.gitattributes','.gitignore','LICENSE','NOTICE.md','ASSET-LICENSE.md','requirements.txt','CHANGELOG.md','agents','assets','docs','examples','scripts','sdk','references','tools','tests']:
         src=root/fn
         if src.is_dir():shutil.copytree(src,stage/fn,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store','.env','.git'))
         else:shutil.copy2(src,stage/fn)

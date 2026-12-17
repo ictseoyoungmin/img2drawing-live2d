@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const words={
   en:{
-    label:'Live portrait',films:'Films',source:'Source and setup guide',
+    label:'Live portrait',films:'Films',source:'Source and setup guide',terms:'Characters · Noncommercial only',
     studio:'Open studio',save:'Save HTML',auto:'Acting',orbit:'Turn',faces:'Expressions',
     next:'한국어',choose:'Choose a portrait',pause:'Pause',play:'Play',
     enlarge:'Open full view',close:'Close',reels:'Motion studies',
@@ -16,7 +16,7 @@ const words={
     replay:['Drawing replay','Follow the original layers and strokes, two actions per frame.']
   },
   ko:{
-    label:'라이브 초상화',films:'영상',source:'소스 코드와 설치 안내',
+    label:'라이브 초상화',films:'영상',source:'소스 코드와 설치 안내',terms:'예제 캐릭터 상업 이용 금지',
     studio:'스튜디오 열기',save:'HTML 저장',auto:'연기',orbit:'회전',faces:'표정',
     next:'English',choose:'캐릭터 선택',pause:'일시 정지',play:'재생',
     enlarge:'전체 화면으로 열기',close:'닫기',reels:'움직임과 작화',

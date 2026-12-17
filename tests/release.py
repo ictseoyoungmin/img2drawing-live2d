@@ -34,5 +34,5 @@ for nm in ('Rin','Yura','Solene'):
         result=report[mode]
         assert result['nonfinite']==result['badPaths']==0
         assert max(result[k] for k in ['mountError','seam','clear','rod','stress'])<.1
-    assert (root/'docs/media'/(nm+'.gif')).read_bytes()[:3]==b'GIF'
+    assert (root/'docs/media'/(nm+'-acting.gif')).read_bytes()[:3]==b'GIF'
     print(nm,parts,strokes,len(steps),'frames in replay, all checks passed')

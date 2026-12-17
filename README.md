@@ -1,15 +1,46 @@
+<div align="center">
+
 # img2drawing-live2d
 
-**Spatial Ink 1.0** · [Interactive gallery](https://ictseoyoungmin.github.io/img2drawing-live2d/) · [한국어 제작 가이드](README.ko.md) · [Agent instructions](SKILL.md) · [Motion tests](tests/results/)
+**Draw editable 2.5D characters with an agent. Direct their performance in the browser.**
 
-Draw an editable portrait one curve at a time, turn the head, then change the actual artwork in the browser. The same paths drive the standalone player, layered exports and drawing replay. The examples contain no reference image textures. An agent or artist authors the paths and the hidden shapes.
+[![Software Apache 2.0](https://img.shields.io/badge/code-Apache--2.0-24567A)](LICENSE) [![Docs CC BY 4.0](https://img.shields.io/badge/docs-CC_BY_4.0-356D64)](NOTICE.md) [![Noncommercial example characters](https://img.shields.io/badge/characters-noncommercial-92415E)](ASSET-LICENSE.md) [![Python 3.10 and newer](https://img.shields.io/badge/Python-3.10%2B-45546A)](requirements.txt)
 
-| [Solene ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Solene.html?lang=en) | [Yura ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Yura.html?lang=en) | [Rin ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Rin.html?lang=en) |
+**[Live gallery](https://ictseoyoungmin.github.io/img2drawing-live2d/?lang=en)** · [Get the skill](https://ictseoyoungmin.github.io/img2drawing-live2d/downloads/img2drawing-live2d.zip) · [Agent examples](#prompts) · [Licensing](#licenses) · [한국어](README.ko.md)
+
+</div>
+
+| **[Solene ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Solene.html?lang=en)** | **[Yura ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Yura.html?lang=en)** | **[Rin ↗](https://ictseoyoungmin.github.io/img2drawing-live2d/players/Rin.html?lang=en)** |
 |:---:|:---:|:---:|
-| ![Solene turns beneath her brim](docs/media/Solene.gif) | ![Yura turns with a side ponytail](docs/media/Yura.gif) | ![Rin's wisps respond to the turn](docs/media/Rin.gif) |
-| [Turn](docs/media/Solene-turn.mp4) · [Acting](docs/media/Solene-acting.mp4) · [Drawing](docs/media/Solene-replay.mp4) | [Turn](docs/media/Yura-turn.mp4) · [Acting](docs/media/Yura-acting.mp4) · [Drawing](docs/media/Yura-replay.mp4) | [Turn](docs/media/Rin-turn.mp4) · [Acting](docs/media/Rin-acting.mp4) · [Drawing](docs/media/Rin-replay.mp4) |
+| [![Solene · acting preview](docs/media/Solene-acting.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/?portrait=Solene&lang=en) | [![Yura · acting preview](docs/media/Yura-acting.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/?portrait=Yura&lang=en) | [![Rin · acting preview](docs/media/Rin-acting.gif)](https://ictseoyoungmin.github.io/img2drawing-live2d/?portrait=Rin&lang=en) |
+| [▶ Acting](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Solene-acting.mp4) · [Drawing](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Solene-replay.mp4) · [Turn](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Solene-turn.mp4) | [▶ Acting](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Yura-acting.mp4) · [Drawing](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Yura-replay.mp4) · [Turn](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Yura-turn.mp4) | [▶ Acting](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Rin-acting.mp4) · [Drawing](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Rin-replay.mp4) · [Turn](https://ictseoyoungmin.github.io/img2drawing-live2d/media/Rin-turn.mp4) |
 
-**Watch in the gallery** for the full MP4s. Turn studies use a fixed camera at 60 fps. Acting studies run for 16 seconds at 30 fps. The 16 fps drawing films show the layer setup followed by strokes, advancing two recorded actions per frame and retaining the exact endpoint. They replay the finished drawing stack, including imported stacks, and do not record abandoned sketches or wall-clock drawing time.
+Click a portrait to play with gaze and expressions. **Acting** opens the full 16-second performance. **Drawing** replays two recorded actions per frame. **Turn** shows the silhouette at 60 fps with a fixed camera.
+
+Spatial Ink stores each eyelid, curl and hidden shape as editable curves. The same paths drive the standalone HTML editor, 12 expression presets and layered exports. The examples use GPT-generated references supplied by the maintainer. **[Commercial use of these characters is prohibited.](ASSET-LICENSE.md)**
+
+<a id="prompts"></a>
+
+## Try it with an agent
+
+Extract the [skill ZIP](https://ictseoyoungmin.github.io/img2drawing-live2d/downloads/img2drawing-live2d.zip) into your agent’s skills directory and reload the skills list. Install the [drawing dependencies](#install-and-make-a-portrait). Attach your own illustration and select the skill using the mention syntax your client supports.
+
+**Draw a new character**
+
+~~~text
+@img2drawing-live2d Draw the attached character as editable vector parts.
+Reconstruct the ears and crown behind the fringe. Check both 34° turns.
+Export an offline HTML player, model JSON and a two-action drawing replay.
+~~~
+
+**Polish a performance**
+
+~~~text
+@img2drawing-live2d Reopen my attached player HTML. Keep the frontal drawing.
+Let the eyes lead the head, then ease into a smile and a wink.
+Give wisps and heavy locks different inertia. Check the collar during reversals.
+Save a new HTML and render an acting MP4.
+~~~
 
 ## Redraw Solene from an empty canvas
 
@@ -20,6 +51,8 @@ Run `python tools/draw_solene.py out/solene --full --replay` in the Cairo enviro
 | Solene | 134 | 914 | 38 | 525 |
 | Yura | 118 | 488 | 31 | 304 |
 | Rin | 92 | 625 | 35 | 360 |
+
+Drawing replays follow the finished layer stack, including layer creation. They omit abandoned sketches and do not represent elapsed drawing time.
 
 ## Open the studio
 
@@ -93,10 +126,23 @@ Use `player.compose([[1,.65],[3,.35]], {gazeX:.25, open:.4})` for weighted prese
 python tools/build.py --check
 python tests/runtime.py
 python tests/release.py
+python tools/bundle.py --check docs/downloads/img2drawing-live2d.zip
 python tools/test_gallery.py docs
 python tests/independent/review.py out/review docs/players/*.html --edit --temporal
 ~~~
 
-Use `python tools/build.py` to refresh HTML and the ES module from the three JSON files. Render the films separately after a model change. Run `python tools/render_gallery.py docs` to refresh posters and GIFs. Serve the static `docs/` directory at the project path. [Independent review protocol](tests/independent/README.md) · [Change log](CHANGELOG.md)
+Use `python tools/build.py` to refresh HTML and the ES module from the three JSON files. Render the films separately after a model change. Run `python tools/render_gallery.py docs` to refresh posters and GIFs. After changing skill files, build a fresh archive with the install command and replace `docs/downloads/img2drawing-live2d.zip`. Serve the static `docs/` directory at the project path. [Independent review protocol](tests/independent/README.md) · [Change log](CHANGELOG.md)
 
 Spatial Ink renders 2.5D curves in Canvas 2D. The ±34° range is fitted to the examples. Rear artwork, turns and contacts require per-character authoring. The solver checks selected points and does not provide complete 3D collision detection. Strong reversals can still produce a short acceleration where a lock reaches the collar. Extreme diagonal gaze can partially cover the pupil. The HTML and ES module do not export Cubism binaries. See [optional external handoff](references/cubism.md) and [credits and scope](NOTICE.md).
+
+<a id="licenses"></a>
+
+## Licensing
+
+| Material | Terms |
+|---|---|
+| Engine, editor, SDK, skill and general-purpose code | [Apache-2.0](LICENSE) · commercial use permitted under its terms |
+| Documentation prose | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · credit the project, link the license and note changes |
+| Solene, Yura and Rin | [Example character terms](ASSET-LICENSE.md) · **commercial use prohibited**, including model data, character drawing instructions, embedded artwork and media |
+
+You can use the engine commercially with your own independent characters. Replacing a character’s colors or exporting it to a different format does not remove the sample restrictions. [Attribution and scope](NOTICE.md) · [Skill instructions](SKILL.md) · [Test reports](tests/results/)

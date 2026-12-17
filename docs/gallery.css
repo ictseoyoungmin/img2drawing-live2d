@@ -102,7 +102,7 @@ article p{font-size:14px;line-height:1.7;color:var(--quiet);max-width:44ch}
 .mp4{position:absolute;right:0;top:calc(100cqw / 1.32 + 13px);gap:5px;font:500 12px var(--sans);height:38px;color:var(--rouge)}
 .mp4 svg{font-size:17px}
 footer{border-top:1px solid var(--edge);color:var(--quiet)}
-footer .wrap{height:75px;justify-content:space-between;font-size:13px}
+footer .wrap{min-height:75px;padding-block:18px;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px}
 footer span span{margin-left:6px}
 dialog{padding:0;border:0;border-radius:18px;background:#262030;color:#fff;max-width:95vw;max-height:96dvh;overflow:auto}
 dialog::backdrop{background:#191021cb;backdrop-filter:blur(7px)}
